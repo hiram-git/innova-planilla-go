@@ -1,0 +1,142 @@
+# INNOVA Planillas · Tareas de migración
+
+[Instrucciones](AGENTS.md) · [Dependencias y criterios de salida](ROADMAP.md) · [Plan técnico](INNOVA-Planillas-Migracion.md) · [Historial](CHANGELOG.md)
+
+El código de referencia está en `S:\laragon60\www\planilla-innova`. Guarda las evidencias en `S:\chatgpt\innova-planillas\docs\migracion`.
+
+## Cómo retomar el trabajo
+
+1. Empieza por M00.1 si aún no hay avances. Después retoma la tarea abierta o la primera pendiente con dependencias cumplidas. Sigue el orden dentro de cada fase.
+2. Cada casilla vacía sin anotación está pendiente. Durante el trabajo escribe debajo de la tarea su estado, evidencia y siguiente paso. Usa «En curso», «Bloqueada» o «En revisión» según corresponda.
+3. Marca `[x]` solo cuando se cumpla el criterio de la tarea y exista evidencia. Conserva la evidencia junto al ID. Si se reabre, desmarca la casilla y explica el motivo.
+4. Al cerrar la última tarea de una fase, verifica también la salida en ROADMAP.md. Mantén aquí el estado operativo, sin duplicar casillas en otros archivos.
+
+Plantilla para añadir debajo de la tarea activa, con dos espacios de sangría.
+
+```text
+  - Estado y fecha:
+  - Evidencia (ruta, símbolo o prueba):
+  - Comandos, resultados y pruebas omitidas:
+  - Diferencias, bloqueo o decisión pendiente:
+  - Impacto en datos y reversión:
+  - Siguiente paso:
+```
+
+## M00 · Inventario del sistema actual
+
+- [ ] **M00.1** Documentar versión y revisión Git, rutas, controladores, servicios, consultas, pruebas, procesos CLI y efectos externos del cálculo, cierre y reproceso.
+  - **Aceptación** · Inventario con revisión Git, rutas y símbolos de cálculo, cierre y reproceso. Señalar vacíos y pruebas disponibles sin ejecutar el sistema.
+  - Estado y fecha: En revisión · 2026-12-20. Inspección estática terminada, pendiente de revisión del usuario.
+  - Evidencia: [Inventario técnico y funcional](docs/migracion/inventario.md). Versión declarada 3.5.18, HEAD `9dd3f3e`, 360 archivos y 18 módulos. `PayrollController` → `Payroll::processPayroll`, `closePayroll` y `reprocessPayroll`.
+  - Comandos y resultados: `git rev-parse`, `git ls-files`, `git --no-optional-locks status -uno`, `git diff --ignore-cr-at-eol`, `Get-ChildItem` y `Select-String`. Pruebas localizadas sin ejecución. Sin PHP, servicios ni consultas a bases.
+  - Pendientes: confirmar despliegue, efectos de reprocesos parciales, cuotas y reversión. Origen con cambios locales y destino sin Git detectable.
+  - Impacto y reversión: solo documentación. Retirar el inventario nuevo y esta anotación para revertir.
+  - Siguiente paso: revisar M00.1 antes de iniciar M00.2.
+
+- [ ] **M00.2** Revisar esquemas y migraciones disponibles. Identificar la base maestra, resolución de empresa, diferencias entre esquemas operativos, vistas, procedimientos, eventos y disparadores. Documentar lo que solo puede confirmarse con metadatos autorizados.
+  - **Aceptación** · Matriz maestra/empresa con versiones, dependencias, diferencias y campos por verificar.
+
+- [ ] **M00.3** Catalogar pantallas, permisos, fórmulas, funciones, plantillas, integraciones, reportes por cliente y trabajos programados. Clasificar cada elemento como migrar, conservar temporalmente o retirar con aprobación.
+  - **Aceptación** · Cada función inventariada tiene destino propuesto y se identifican las retiradas pendientes de aprobación.
+
+## M01 · Línea base de resultados — requiere M00
+
+- [ ] **M01.1** Construir casos de prueba a partir de entradas anonimizadas y resultados aprobados por nómina. Congelar calendario, fecha de cálculo, zona horaria, fórmulas, acumulados iniciales y versión del código.
+  - **Aceptación** · Casos reproducibles con fecha, zona, calendario, saldos y reglas congelados. Identificar quién aprobó cada resultado.
+
+- [ ] **M01.2** Ejecutar PHP en un entorno aislado con dobles de correo, bancos, contabilidad y API de asistencia. Exportar resultados normalizados por línea, empleado, concepto y período.
+  - **Aceptación** · Dos ejecuciones aisladas generan la misma salida normalizada sin efectos externos.
+
+- [ ] **M01.3** Crear el comparador con pruebas de autocoincidencia, una diferencia de un centésimo, una línea ausente, dos diferencias compensadas y una duplicación.
+  - **Aceptación** · Una igualdad pasa y cuatro anomalías se detectan por separado, incluidas las que se compensan al sumar.
+
+## M02 · Base técnica — requiere M00
+
+- [ ] **M02.1** Inicializar Go, React y PostgreSQL local aislado. Documentar arranque, configuración de ejemplo, versiones, migraciones y comandos de pruebas.
+  - **Aceptación** · Arranque reproducible desde un entorno limpio con versiones y scripts de prueba documentados.
+
+- [ ] **M02.2** Implementar catálogo maestro, membresías, resolución de empresa, roles y auditoría. Definir la transición de usuarios y sesiones sin exportar contraseñas. Crear dos empresas sintéticas con empleados de igual ID.
+  - **Aceptación** · Dos empresas con IDs coincidentes conservan permisos y datos independientes.
+
+- [ ] **M02.3** Publicar un contrato OpenAPI mínimo, generar cliente, configurar integración continua y comprobar que API, worker, archivos y cachés respetan la empresa activa.
+  - **Aceptación** · Cliente regenerable y prueba de aislamiento al reutilizar sesión, caché y worker.
+
+## M03 · Primera funcionalidad completa — requiere M01 y M02
+
+- [ ] **M03.1** Migrar catálogos, estructura, horarios y empleados de dos empresas de prueba. Guardar equivalencias de claves y motivos de rechazo. Repetir la importación.
+  - **Aceptación** · La segunda carga conserva registros y saldos. Cada rechazo y clave de origen tiene trazabilidad.
+
+- [ ] **M03.2** Implementar listado, filtros, paginación y detalle con Go, sqlc y OpenAPI. Añadir edición con control de versión y permisos de salario.
+  - **Aceptación** · Pruebas de acceso salarial, orden estable y rechazo de ediciones obsoletas.
+
+- [ ] **M03.3** Construir pantalla React con Router, Query, Table y Form. Verificar búsqueda, edición, conflicto entre usuarios, cambio de empresa y plantilla Excel de empleados.
+  - **Aceptación** · Flujo de navegador con edición persistente, auditoría, cambio de empresa y validación de la plantilla.
+
+## M04 · Asistencia y calendario — requiere M03
+
+- [ ] **M04.1** Portar calendario empresarial, excepciones, turnos, descansos, jornadas nocturnas, ausencias y justificaciones. Preservar las marcaciones originales.
+  - **Aceptación** · Casos ASI-01 y ASI-02 con marcas originales y resultados diarios explicados.
+
+- [ ] **M04.2** Adaptar Base44, biométricos, archivos y registros manuales según el inventario. Simular reintentos, duplicados, eventos tardíos y marcas incompletas.
+  - **Aceptación** · Repetir el mismo lote no duplica marcas. Los eventos tardíos quedan identificados.
+
+- [ ] **M04.3** Comparar minutos y clasificación por empleado y día antes de comparar importes. Verificar salida a almuerzo y retorno cuando el horario requiere cuatro marcas.
+  - **Aceptación** · Comparación por día con desglose de minutos, almuerzo y diferencias de clasificación.
+
+## M05 · Conceptos y motor de fórmulas — requiere M04
+
+- [ ] **M05.1** Extraer gramática, operadores, precedencia, variables, funciones y semántica de fechas del evaluador actual. Preparar una prueba por cada función activa y por cada variante de empresa.
+  - **Aceptación** · Cada función activa se vincula con su implementación original y un caso de prueba.
+
+- [ ] **M05.2** Implementar análisis de expresiones, dependencias, orden de cálculo, detección de ciclos y evaluación decimal. Limitar profundidad y operaciones. Rechazar funciones desconocidas y divisiones por cero con diagnóstico.
+  - **Aceptación** · Ciclo, función desconocida, exceso de profundidad y división por cero impiden publicar resultados inválidos.
+
+- [ ] **M05.3** Versionar fórmula, vigencia, parámetros, precisión, redondeos y valores utilizados. Validar `CONCEPTO()`, `ACUMULADOS()`, `DIAS_TRABAJADOS()` y las funciones de asistencia encontradas.
+  - **Aceptación** · Una fórmula histórica se reproduce con su versión y traza de redondeos.
+
+## M06 · Planilla ordinaria y cierre — requiere M05
+
+- [ ] **M06.1** Portar selección de empleados, conceptos, deducciones, acreedores, cuotas, topes y acumulados iniciales. Precargar entradas por lote y congelar una versión de los datos para cada ejecución.
+  - **Aceptación** · REG-01 y ACR-01 coinciden por línea con las entradas congeladas.
+
+- [ ] **M06.2** Implementar las transiciones verificadas del ciclo de planilla. Reservar cada ejecución de forma atómica. Escribir resultados provisionales identificados por ejecución y descartar resultados tardíos de trabajos reemplazados.
+  - **Aceptación** · Dos solicitudes simultáneas reservan una sola ejecución válida y se ignoran resultados caducados.
+
+- [ ] **M06.3** Publicar resultados, acumulados, movimientos de acreedores, auditoría y eventos pendientes dentro de una transacción de la base operativa. Probar interrupción, reintento, cierre simultáneo, reversión autorizada y reproceso.
+  - **Aceptación** · CIE-01 prueba cierre único, recuperación y reproceso sin duplicar cuotas ni acumulados.
+
+- [ ] **M06.4** Construir la tabla dinámica con desglose por concepto, progreso, edición permitida, explicación de cada monto y totales calculados por el servidor sobre el conjunto completo.
+  - **Aceptación** · Prueba de teclado, edición fuera de pantalla y totales completos con filtros y virtualización.
+
+## M07 · Prestaciones e integraciones — requiere M06
+
+- [ ] **M07.1** Migrar XIII mes, vacaciones, liquidaciones y las reglas fiscales y de aportes encontradas. Separar versiones por vigencia. Registrar discrepancias de criterio para validación de nómina.
+  - **Aceptación** · XIII-01, VAC-01 y LIQ-01 cuentan con comparación y resolución documentada de discrepancias.
+
+- [ ] **M07.2** Comparar comprobantes PDF, firmas, logos, Excel, informes especiales y salidas bancarias o contables existentes. Verificar importes, acentos, fechas, saltos de página y orden de columnas.
+  - **Aceptación** · Muestras anonimizadas aprobadas por formato y empresa, con totales y campos contrastados.
+
+- [ ] **M07.3** Ensayar entrega con destinos simulados. Registrar identificador de envío, estado y acuse. Ante respuesta incierta, conciliar el estado externo antes de reenviar.
+  - **Aceptación** · Un acuse incierto detiene el reenvío hasta verificar el destino simulado.
+
+## M08 · Ensayo paralelo — requiere M07
+
+- [ ] **M08.1** Restaurar copias anonimizadas, migrar el histórico y verificar conteos, relaciones, saldos y documentos. Cronometrar carga inicial, carga final y restauración.
+  - **Aceptación** · Acta de restauración con duración, conteos, saldos, adjuntos y rechazos.
+
+- [ ] **M08.2** Ejecutar ambos motores con las mismas entradas. Como objetivo inicial, comparar dos períodos ordinarios consecutivos y reproducir casos históricos de prestaciones y cambios de año.
+  - **Aceptación** · Comparación por línea de los períodos elegidos, sin importes inexplicados ni registros críticos ausentes o duplicados.
+
+- [ ] **M08.3** Medir duración, memoria, conexiones, consultas y latencia de edición con el volumen real del piloto y una carga sintética mayor. Acordar objetivos con operaciones antes de aprobar el corte.
+  - **Aceptación** · Resultados de carga y tiempos de recuperación contrastados con los límites acordados.
+
+## M09 · Corte por empresa — requiere M08 y decisión operativa
+
+- [ ] **M09.1** Seleccionar una empresa representativa, responsables, ventana, tiempos máximos de recuperación y pérdida de datos aceptable. Ensayar el procedimiento del apartado 7.
+  - **Aceptación** · Ensayo de congelación y recuperación con responsables, ventana y criterios de cancelación.
+
+- [ ] **M09.2** Registrar aprobación de nómina y operaciones. Ejecutar el cambio controlado fuera del ciclo de cálculo o pago. Supervisar consultas, integraciones, permisos y primer cierre.
+  - **Aceptación** · Acta de autorización, único escritor, reanudación de integraciones y primer cierre conciliado.
+
+- [ ] **M09.3** Repetir por grupos de empresas solo tras validar el piloto. Mantener el histórico anterior consultable según la política de conservación. Retirar componentes antiguos únicamente después de comprobar todas sus dependencias.
+  - **Aceptación** · Acta individual para cada empresa, decisión de conservación y dependencias revisadas antes del retiro.

@@ -1,0 +1,54 @@
+# Configuración y credenciales
+.env
+.env.*
+!.env.example
+.codex/config.toml
+*.pem
+*.key
+
+# Información privada
+private/
+secrets/
+credentials/
+
+# Bases de datos originales
+docs/database/legacy/
+backups/
+dumps/
+*.sql.gz
+*.dump
+*.bak
+*.backup
+*.sql.zip
+/INNOVA-Prompt-UX.md
+/docs/INNOVA-UX-Codex-CLI.zip
+
+# Go
+bin/
+*.exe
+*.test
+coverage.out
+
+# React y TypeScript
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Editores
+.vscode/
+.idea/
+
+# Temporales
+*.log
+*.tmp
+*.temp
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Archivos operativos
+storage/
+exports/
+uploads/

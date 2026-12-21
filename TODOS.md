@@ -148,3 +148,43 @@ Plantilla para añadir debajo de la tarea activa, con dos espacios de sangría.
 
 - [ ] **M09.3** Repetir por grupos de empresas solo tras validar el piloto. Mantener el histórico anterior consultable según la política de conservación. Retirar componentes antiguos únicamente después de comprobar todas sus dependencias.
   - **Aceptación** · Acta individual para cada empresa, decisión de conservación y dependencias revisadas antes del retiro.
+
+## Trabajo transversal de UX
+
+Los números de vista remiten a la [matriz de vistas y criterios](ROADMAP.md#experiencia-de-usuario-de-innova-planillas-saas). Cada tarea sigue las dependencias del hito correspondiente. Las evidencias se recogerán durante su validación.
+
+- [ ] **UX.01** Identidad visual y cobertura heredada · M00.3 · Depende del catálogo M00.3.
+  - **Entrega** · Guía de identidad y mapa de pantallas, parciales e impresos por permiso y variante de empresa.
+  - **Evidencia** · Cada entrada se vincula a una vista 01–08 o registra una brecha y su decisión pendiente.
+
+- [ ] **UX.02** Fundamentos visuales · M02 · Depende de UX.01 y M02.1.
+  - **Entrega** · Reglas reutilizables de tipografía, espaciado, importes, colores y densidades para las vistas 01–08.
+  - **Evidencia** · Muestras de importes alineados con moneda y período y mediciones de contraste por estado y superficie.
+
+- [ ] **UX.03** Navegación por rol · M02 · Depende de M02.2 y UX.02.
+  - **Entrega** · Navegación con empresa activa visible y consola SaaS separada (01, 07 y 08).
+  - **Evidencia** · TEN-01 con cambio de contexto, edición pendiente y respuesta tardía. Verificar que no persistan datos ni selección y que el rol comercial carezca de acceso salarial.
+
+- [ ] **UX.04** Componentes compartidos · M02–M03 · Depende de UX.02 y UX.03.
+  - **Entrega** · Listas, fichas, paneles, confirmaciones y estados reutilizables para 02–05 y 08.
+  - **Evidencia** · Al cerrar un panel con teclado, el foco vuelve al control de origen y la fila conserva su selección dentro de la misma empresa.
+
+- [ ] **UX.05** Tablas TanStack · M03–M06 · Depende de UX.04 y de los contratos de cada flujo desde M03.2.
+  - **Entrega** · Tablas con Table y Virtual, columnas dinámicas, edición y totales de Go (02, 04 y 05).
+  - **Evidencia** · Comparar totales globales y filtrados con el conjunto completo y comprobar que una edición se conserva al salir la celda del área visible y volver.
+
+- [ ] **UX.06** Formularios con TanStack Form · M03–M05 · Depende de UX.04, M03.2 y, para simulación, M05.2.
+  - **Entrega** · Edición de ficha y simulación de fórmulas y políticas (03, 06 y 07).
+  - **Evidencia** · Probar errores por campo, rechazo de una versión obsoleta y casos límite de un borrador sin publicar cambios.
+
+- [ ] **UX.07** Personalización por empresa · M02–M05 · Depende de M02.2 y UX.01, con vigencias de M05.3 para las reglas.
+  - **Entrega** · Configuración versionada y auditable de identidad y políticas por empresa (01 y 07).
+  - **Evidencia** · Configurar una tercera empresa sintética sin bifurcar componentes ni reglas y comparar las otras dos antes y después.
+
+- [ ] **UX.08** Accesibilidad y adaptación · Desde M02 hasta la validación integral en M08 · Depende de UX.02 y de cada vista disponible.
+  - **Entrega** · Adaptaciones de las maquetas de escritorio 01–08 con objetivo WCAG 2.2 AA.
+  - **Evidencia** · Matriz de pruebas de teclado, foco visible, zoom y lector de pantalla a 1440, 1366, 1024 y 390 px, con incidencias por vista.
+
+- [ ] **UX.09** Prototipo con datos sintéticos · M03–M06 y M08 · Depende de UX.03–UX.06 según el flujo y de los escenarios de M06.3 y M08.3 para el ensayo.
+  - **Entrega** · Validar primero Directorio → Expediente (02 → 03) en M03. Ampliar en M04–M06 a Inicio → Asistencias → Revisión de planilla (01 → 04 → 05).
+  - **Evidencia** · Registrar resultados por recorrido. En M08 probar aislamiento (TEN-01), cierre concurrente único (CIE-01) y rendimiento con 10 000 empleados y 50 columnas. Medir tiempos y memoria antes de comprometer cifras.

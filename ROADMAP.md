@@ -33,6 +33,25 @@ flowchart TD
 | M08 | Dos períodos ordinarios como objetivo inicial, casos especiales históricos y restauración cronometrada | Aprobar el corte o devolver las diferencias al módulo afectado |
 | M09 | Primer cierre del piloto conciliado y acta por empresa | Ampliar por grupos o detener la expansión |
 
+## Experiencia de usuario de INNOVA Planillas SaaS
+
+Las ocho [maquetas de escritorio](docs/ux/INNOVA-Planillas-UX.pdf) usan datos ficticios. Los criterios siguientes son propuestas para validar antes de implementar cada flujo. La interfaz propia sustituirá progresivamente a AdminLTE 3 en el nuevo producto conforme a los apartados 2, 3, 5 y 6 del [plan técnico](INNOVA-Planillas-Migracion.md). El trabajo UX es transversal y conserva las dependencias y salidas actuales. Tras M00, M01 y M02 pueden avanzar por separado.
+
+Con el futuro catálogo M00.3 se contrastará la cobertura de las vistas heredadas. Empleados (02 → 03) seguirá siendo el primer flujo funcional en M03. La revisión de planilla (05) será el escenario de mayor complejidad visual por la combinación de tabla dinámica, detalle lateral y totales.
+
+| Vista de referencia | Hito | Criterio de aceptación futuro |
+|---|---|---|
+| [01 Inicio de RR. HH.](docs/ux/PNG/01.png) | M02 estructura y M06 indicadores | Cada indicador abre la lista filtrada de la misma empresa y período dentro de los permisos del rol. |
+| [02 Directorio de empleados](docs/ux/PNG/02.png) | M03 | Buscar, ordenar y abrir una ficha. Al volver se conservan filtros, orden y posición. |
+| [03 Expediente](docs/ux/PNG/03.png) | M03 | Mostrar datos laborales. Sin permiso salarial, Go excluye las remuneraciones y la ficha las oculta también en el resumen de la última planilla. |
+| [04 Asistencias y marcaciones](docs/ux/PNG/04.png) | M04 | Rastrear una marca hasta su origen y comparar la jornada antes y después de aprobar dos horas extra pendientes, explicando el efecto en la entrada a planilla. |
+| [05 Procesamiento y revisión de planilla](docs/ux/PNG/05.png) | M06 | Desglosar el neto por concepto sin perder fila ni totales. Revisar y cerrar son acciones separadas. El cierre valida versión, empresa y período y un doble envío produce un único cierre. |
+| [06 Editor de fórmulas](docs/ux/PNG/06.png) | M05 | Simular borradores con datos sintéticos y casos límite, comparar resultados esperados y obtenidos y versionar sin alterar planillas cerradas. |
+| [07 Configuración de empresa](docs/ux/PNG/07.png) | M02 contexto y M05 políticas | Configurar, simular, aprobar y activar una regla por vigencia sin cambiar código. Verificar que se conservan los períodos cerrados y las reglas de otras empresas. |
+| [08 Administración SaaS](docs/ux/PNG/08.png) | M02 separación de ámbitos y M08 validación | Gestionar empresas, planes y suscripciones desde la consola central sin que el rol comercial conceda acceso implícito a expedientes o salarios. |
+
+**Decisiones pendientes** · Acordar qué indicadores entran en el piloto, quién aprueba horas y políticas, qué operaciones comerciales de planes y suscripciones se incluyen y cómo se adaptan las tablas a pantallas pequeñas. Las maquetas por sí solas no amplían los compromisos de los hitos.
+
 ## Criterios de salida por fase
 
 ### M00 · Inventario del sistema actual

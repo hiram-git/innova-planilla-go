@@ -24,17 +24,25 @@ Plantilla para añadir debajo de la tarea activa, con dos espacios de sangría.
 
 ## M00 · Inventario del sistema actual
 
-- [ ] **M00.1** Documentar versión y revisión Git, rutas, controladores, servicios, consultas, pruebas, procesos CLI y efectos externos del cálculo, cierre y reproceso.
+- [x] **M00.1** Documentar versión y revisión Git, rutas, controladores, servicios, consultas, pruebas, procesos CLI y efectos externos del cálculo, cierre y reproceso.
   - **Aceptación** · Inventario con revisión Git, rutas y símbolos de cálculo, cierre y reproceso. Señalar vacíos y pruebas disponibles sin ejecutar el sistema.
-  - Estado y fecha: En revisión · 2026-12-20. Inspección estática terminada, pendiente de revisión del usuario.
+  - Estado y fecha: Completada · 2026-12-21. Inspección del 2026-12-20 revisada y aprobada por el usuario.
   - Evidencia: [Inventario técnico y funcional](docs/migracion/inventario.md). Versión declarada 3.5.18, HEAD `9dd3f3e`, 360 archivos y 18 módulos. `PayrollController` → `Payroll::processPayroll`, `closePayroll` y `reprocessPayroll`.
   - Comandos y resultados: `git rev-parse`, `git ls-files`, `git --no-optional-locks status -uno`, `git diff --ignore-cr-at-eol`, `Get-ChildItem` y `Select-String`. Pruebas localizadas sin ejecución. Sin PHP, servicios ni consultas a bases.
-  - Pendientes: confirmar despliegue, efectos de reprocesos parciales, cuotas y reversión. Origen con cambios locales y destino sin Git detectable.
+  - Pendientes: confirmar despliegue, efectos de reprocesos parciales, cuotas y reversión. Origen con cambios locales. Destino inicializado y primer push confirmado por el usuario. Referencias locales main y origin/main en `c9fca46` al revisar.
   - Impacto y reversión: solo documentación. Retirar el inventario nuevo y esta anotación para revertir.
-  - Siguiente paso: revisar M00.1 antes de iniciar M00.2.
+  - Continuación: contrastar las incertidumbres estructurales en M00.2.
 
 - [ ] **M00.2** Revisar esquemas y migraciones disponibles. Identificar la base maestra, resolución de empresa, diferencias entre esquemas operativos, vistas, procedimientos, eventos y disparadores. Documentar lo que solo puede confirmarse con metadatos autorizados.
   - **Aceptación** · Matriz maestra/empresa con versiones, dependencias, diferencias y campos por verificar.
+  - Estado y fecha: En curso · 2026-12-21. Mantener abierta hasta completar A, B y C.
+  - M00.2-A · Análisis estático terminado para revisión. [Inventario de bases de datos](docs/migracion/database/README.md) con 215 SQL, 355 PHP, 99 nombres con evidencia estructural y 17 referencias sin definición localizada.
+  - Contrastes de A: [variantes de cabecera y detalle](docs/migracion/database/03-base-empresa.md#comparación-de-definiciones-por-fuente) y [efectos de procedimientos y disparadores](docs/migracion/database/06-migraciones.md#efectos-de-procedimientos-y-disparadores). La presencia de un nombre en las fuentes no confirma su instalación.
+  - M00.2-B · Pendiente. Validar contra esquemas reales usando [metadatos autorizados](docs/migracion/database/10-riesgos-bd.md) y documentar diferencias por instalación.
+  - M00.2-C · Pendiente. Comparación y diagnóstico PostgreSQL después de B. La matriz de A solo identifica construcciones a contrastar.
+  - Comandos y alcance: Git local, Get-ChildItem, Select-String y extracción estática con Node.js. Sin ejecutar PHP, migraciones, consultas ni servicios. Sin verificar versiones instaladas, esquemas efectivos o comportamiento transaccional real.
+  - Impacto y reversión: solo documentación. Para revertir A, retirar el nuevo directorio documental y sus referencias y restaurar la anotación de M00.2. Conservar la aprobación de M00.1.
+  - Siguiente paso: revisar M00.2-A antes de iniciar B.
 
 - [ ] **M00.3** Catalogar pantallas, permisos, fórmulas, funciones, plantillas, integraciones, reportes por cliente y trabajos programados. Clasificar cada elemento como migrar, conservar temporalmente o retirar con aprobación.
   - **Aceptación** · Cada función inventariada tiene destino propuesto y se identifican las retiradas pendientes de aprobación.

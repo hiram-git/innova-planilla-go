@@ -10,6 +10,8 @@ Este registro cubre la migración a Go, PostgreSQL y React con TanStack. Sigue l
 
 ### Añadido
 
+- **2026-12-21** · M00.2-A. [Inventario estático de bases de datos](docs/migracion/database/README.md) con diccionario por variante, relaciones, fuentes de migración, transacciones y matriz preliminar de compatibilidad.
+- **2026-12-21** · M00.1. [Inventario técnico y funcional aprobado](docs/migracion/inventario.md) con trazabilidad del cálculo, cierre y reproceso, módulos, integraciones y pruebas localizadas.
 - **2026-12-20** · Se prepararon las [instrucciones de Codex CLI](AGENTS.md), la [hoja de ruta](ROADMAP.md) y el [registro de 31 tareas](TODOS.md) a partir del [plan de migración](INNOVA-Planillas-Migracion.md). La entrega es documental. El inventario del código sigue pendiente.
 
 <!--

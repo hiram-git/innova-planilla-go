@@ -4,6 +4,12 @@
 
 La instalación de referencia crea una copia permanente de detalle para reprocesos. Su contenido se vacía para toda la tabla. El cálculo redondea a cuatro decimales y el instalador conserva dos en el importe de detalle. La aplicación de cuotas se decide de nuevo al cierre sin una clave directa a la línea calculada. Estas diferencias deben contrastarse con cada variante antes de tomar decisiones de diseño.
 
+## Continuación de M00.2-A
+
+[Diagnóstico M00.2-C de PostgreSQL 18](postgresql/README.md) · [Estado y límites](postgresql/13-conclusiones-m00-2-c.md). C.0–C.10 documentados y C.11 comunicado por el usuario. C.12 y C.13 pendientes.
+
+[Validación M00.2-B y catálogos por instalación](validacion/README.md) · [Conclusiones y reservas de cobertura](validacion/11-conclusiones-m00-2-b.md). El estado y los recuentos de A se conservan como referencia histórica.
+
 ## Índice de lectura
 
 | Documento | Pregunta que responde |
@@ -42,4 +48,4 @@ La instalación de referencia crea una copia permanente de detalle para reproces
 - **Método.** Selección de archivos de instalación, migraciones y código por directorio y extensión. Extracción léxica de DDL, separación de columnas por paréntesis, agrupación de variantes y contraste dirigido de las rutas de M00.1. Los nombres se cuentan una vez por grafía, sin multiplicar por empresa o versión. Se separaron cinco nombres de copias auxiliares presentes en las declaraciones, sin abrir respaldos. Un renombre distingue dos nombres históricos y no acredita dos tablas coexistentes.
 - **Deducción y límites.** Módulo, propósito, criticidad, candidatos de sustitución y cardinalidades ER son interpretación técnica. Una firma de índice combina tabla, clase y secuencia de columnas. Las FK se deduplican por extremos y los JOIN por igualdad sin dirección. Las categorías se superponen. Las definiciones con condiciones, SQL concatenado, alias, expresiones y cambios destructivos no se pueden reconstruir por completo con este método. No se simula el estado posterior a todas las migraciones. Un signo ? o una ausencia de evidencia deja la propiedad pendiente.
 - **Publicación.** Se incluyen identificadores estructurales y referencias, sin filas de negocio, valores privados ni archivos de configuración. No se consultaron servicios, bases, respaldos ni archivos de entorno. Los paquetes futuros de metadatos deben conservarse fuera del repositorio público.
-- **Estado.** A terminado para revisión. M00.2 sigue en curso. B requiere metadatos autorizados y C la comparación posterior. No se ejecutaron B, C ni M00.3.
+- **Estado al cierre de A.** A terminado para revisión. M00.2 sigue en curso. B requiere metadatos autorizados y C la comparación posterior. No se ejecutaron B, C ni M00.3.
